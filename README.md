@@ -4,6 +4,46 @@ A complete genome-wide association study on real 1000 Genomes genotypes, with a 
 
 > The trait is simulated. Nothing here is a discovery about human disease.
 
+## How it works
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 420}}}%%
+flowchart TD
+    G["<b>Real genotypes</b><br/>1000 Genomes<br/>2,490 people<br/>1,836,406 SNPs"]
+    Q["<b>Quality control</b><br/>Keep common SNPs<br/>1,357,705 left"]
+    P["<b>Ancestry PCA</b><br/>10 numbers per person,<br/>used for correction"]
+    T["<b>Simulated trait</b><br/>20 causal SNPs<br/>+ ancestry shift + noise"]
+    N["<b>Null trait</b><br/>No causal SNPs<br/>ancestry shift + noise only"]
+    W["<b>GWAS</b><br/>Test one SNP at a time,<br/>with and without<br/>ancestry correction"]
+    C["<b>Compare with<br/>the known answer</b>"]
+    R1["<b>Simulated trait</b><br/>13 of 20 regions found<br/>0 false regions<br/>(with correction)"]
+    R2["<b>Null trait</b><br/>205,488 false hits<br/>without correction<br/>0 with correction"]
+    S["<b>Repeat 150 times</b><br/>New causal SNPs each time<br/>to measure power and<br/>false positives"]
+
+    G --> Q
+    Q --> P
+    Q --> T
+    Q --> N
+    P --> W
+    T --> W
+    N --> W
+    W --> C
+    C --> R1
+    C --> R2
+    C --> S
+
+    classDef real fill:#DCEBF7,stroke:#0072B2,color:#111
+    classDef sim fill:#FCE5D4,stroke:#D55E00,color:#111
+    classDef step fill:#F2F2F2,stroke:#666,color:#111
+    classDef result fill:#DDF1E8,stroke:#009E73,color:#111
+    class G real
+    class T,N sim
+    class Q,P,W,C step
+    class R1,R2,S result
+```
+
+Blue: real data. Orange: simulated. Grey: analysis steps. Green: results.
+
 ## Main results
 
 | Question | Result |
