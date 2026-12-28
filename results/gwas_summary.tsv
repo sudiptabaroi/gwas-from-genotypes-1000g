@@ -1,0 +1,5 @@
+analysis	trait	lambda_gc	variants_below_5e8
+no ancestry correction	simulated trait	21.654	335264
+no ancestry correction	null trait (no genetics)	16.694	205488
+with ancestry PCs	simulated trait	1.025	38
+with ancestry PCs	null trait (no genetics)	1.029	0

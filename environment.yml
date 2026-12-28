@@ -1,0 +1,10 @@
+name: gwas
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - plink2
+  - plink=1.90*
