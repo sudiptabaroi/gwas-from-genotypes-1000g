@@ -3,6 +3,7 @@
 import glob
 import os
 
+os.environ["MPLBACKEND"] = "Agg"  # draw to files; also needed on Google Colab
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
